@@ -1,0 +1,2 @@
+Title: Basic Linux Commands
+Objective: To learn and perform Basic Linux Commands, verify the installation of the GCC compiler, and execute basic navigation and file-listing utilities in the Linux terminal.
