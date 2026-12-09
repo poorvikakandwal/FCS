@@ -1,0 +1,4 @@
+Title of Program: To understand the basic concepts of version control and perform fundamental Git operations such as repository creation, staging, committing, and viewing commit history.
+
+Objective:
+To introduce students to the principles of Distributed Version Control Systems (DVCS) using Git. This module provides hands-on experience in initializing repositories, managing file lifecycles across the working directory, staging area, and local repository, and inspecting historical project snapshots.
