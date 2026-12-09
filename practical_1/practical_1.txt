@@ -1,13 +1,67 @@
-GCC Version Output:
-gcc (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0
-Copyright (C) 2021 Free Software Foundation, Inc.
+1.	Installation of GCC on Linux
+By default, it comes with the most Linux distributions. We can verify it by executing the below command:
 
-Listing Output (ls -l):
-total 56
--rw-rw-r-- 1 vboxuser vboxuser    73 Feb  9 09:38 add.c
--rw-rw-r-- 1 vboxuser vboxuser  1232 Feb  9 10:23 add.o
--rwxr-xr-x 1 vboxuser vboxuser 16176 Feb  9 10:23 test.exe
+1.	gcc –version (remember all these commands are case-sensitive)
+The above command will display the installed version of the GCC tool. If it is not installed, follow the below steps to install it:
 
-User & Working Directory:
-vboxuser
-/home/vboxuser
+Step1: Update the package list
+To update the package list, execute the following command: sudo apt update
+It will ask for the system administrative password, enter the password. It will start updating the system package.
+Step2: Install the build-essential package
+It contains various packages such as gcc, g++, and make utility. Execute the following command to install it: sudo apt install build-essential
+The above command will install the required packages for the GCC utility. Now, we can use the GCC utility in our machine.
+Step3: Verify the installation
+To verify the installation, execute the gcc --version.
+It will display the installed version of GCC utility.
+
+2.	Using Basic Linux Commands
+Now, let’s see certain simple commands in Linux.
+
+1.	ls -l ~
+It displays the details of all the Directories/Folders and files present like the time at which the directory/folder is created as well as the date on which they created.
+2.	ls -l
+It displays the details of all the files present in a particular Directory/Folder like the time at which they are made or the date on which they are created.
+3.	ls
+It’s used to display just names of all the files and folders present.
+4.	whoami
+It prints the name of the user. It is also used to create or update password for existing user.
+5.	mkdir FolderName
+It is used to create a Directory.
+6.	cd FolderName
+It is used to navigate between different folders.
+7.	cd
+It is used to come out from a particular Directory.
+Initially, I was inside the folder named “LabClass”. After using the command, I came out of that folder.
+8.	pwd
+It is used for displaying the current working directory.
+9.	rmdir
+It is used to remove empty directory from the directory list.
+For example, here I created a folder named “SampleFolder”, then I viewed it using command “ls”, and it showed me that my folder is present there. Then I used this command “rmdir” to remove this folder and when again I used the command “ls” it showed me nothing, means my folder has been removed/deleted.
+10.	touch FileName.extension
+It creates an empty file.
+11.	vi FileName.extension OR nano FileName.extension
+It is used to write inside the file.
+This “vi” and “nano” is the name of the editor.
+12.	cat FileName.extension
+It is used to display file content in a terminal.
+13.	cp
+The command is used to copy files and directories.
+14.	mv
+The “mv” (move) command is used to move files or directories from one location to another.
+15.	rm
+It is used to remove/delete the file.
+16.	ln
+It creates shortcut to another file.
+17.	clear
+It is used to clear the terminal.
+18.	ps
+It is used to display the process in terminal.
+19.	echo
+It is used to display active process on the terminal or for message passing.
+Generally, echo is used in Shell Programming for viewing in prompt.
+20.	grep
+It is used to search for a specific string in an output.
+
+
+
+
