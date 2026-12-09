@@ -1,0 +1,4 @@
+Title of the Program: To develop and execute C programs for process creation and management in Linux using system calls such as fork(), exec() and wait(), and to understand the relationship between parent and child processes.
+
+Objective:
+To understand the working of process management in a Linux operating system through practical implementation of important system calls. This experiment focuses on creating new processes, replacing an existing process with another program, and coordinating the execution of parent and child processes.
