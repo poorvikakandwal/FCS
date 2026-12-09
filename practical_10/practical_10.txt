@@ -1,0 +1,55 @@
+========================================================================
+             PRACTICAL 10: THEORETICAL ANALYSIS & PROCEDURE
+========================================================================
+
+Learning Outcomes:
+1. Differentiate between IaaS, PaaS, and SaaS and explain the shared-responsibility boundary between provider and customer.
+2. Use IaaS by creating an Ubuntu virtual machine on Google Compute Engine and executing basic Linux commands.
+3. Observe PaaS by inspecting a managed Google App Engine environment.
+4. Use SaaS by creating, saving, and sharing a cloud document using Google Docs.
+
+------------------------------------------------------------------------
+Theory: Cloud Service Models
+Cloud computing delivers computing resources over the Internet. The three primary service models differ in how much of the technology stack is managed by the provider and the user.
+
+- IaaS: Rent virtual servers and storage. Hardware, virtualization, and networking are managed by the provider. OS, applications, and data are managed by the user. Example: Google Compute Engine, AWS EC2.
+- PaaS: Develop and deploy applications without managing servers. Provider manages hardware, OS, runtime, and scaling. User manages application code and data. Example: Google App Engine, Heroku.
+- SaaS: Use complete software online. Provider manages the entire software stack. User manages user data and account settings. Example: Google Docs, Gmail, Office 365.
+
+------------------------------------------------------------------------
+VERBATIM TERMINAL MONITORING LOGS & OUTPUTS:
+
+$ gcloud compute instances list
+NAME       ZONE           MACHINE_TYPE PREEMPTIBLE INTERNAL_IP EXTERNAL_IP   STATUS
+cloud-lab  us-central1-a  e2-micro     -           10.128.0.2  34.132.48.19  RUNNING
+
+$ gcloud app describe --format="table(id,locationId,servingStatus)"
+ID            LOCATION_ID  SERVING_STATUS
+fcs-cloud-lab us-central1  SERVING
+
+------------------------------------------------------------------------
+IaaS Guest Instance Terminal Execution Output (cloud-lab):
+
+$ pwd
+/home/poorvikakandwal
+
+$ ls
+
+$ mkdir cloudlab
+$ cd cloudlab
+
+$ echo "Hello Cloud" > test.txt
+$ cat test.txt
+Hello Cloud
+
+$ ls -l
+total 4
+-rw-rw-r-- 1 poorvikakandwal poorvikakandwal 12 Nov 29 14:15 test.txt
+
+------------------------------------------------------------------------
+Part C - SaaS (Google Docs) Implementation:
+1. Google Docs open in web browser.
+2. Blank document initiated.
+3. Sample CS laboratory notes composed.
+4. Autosave to Google Drive successfully verified.
+5. "Share" option used to generate public viewing link.
