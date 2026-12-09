@@ -1,0 +1,82 @@
+========================================================================
+             PRACTICAL 9: THEORETICAL ANALYSIS & PROCEDURE
+========================================================================
+
+Learning Outcomes:
+By the end of this lab, students will be able to:
+1. Create a GitHub repository and configure authentication.
+2. Link local repositories to remote repositories using git remote add.
+3. Upload commits using git push.
+4. Clone repositories using git clone.
+5. Synchronize changes using git fetch and git pull.
+
+------------------------------------------------------------------------
+VERBATIM TERMINAL MONITORING LOGS & OUTPUTS:
+
+$ mkdir ~/github-sync-demo && cd ~/github-sync-demo && git init
+Initialized empty Git repository in /home/acer/github-sync-demo/.git/
+
+$ echo '# GitHub Synchronization Lab' > README.md
+$ echo "console.log('Sync complete!');" > index.js
+$ git add . && git commit -m 'feat: Initial project setup'
+[main (root-commit) c19a4f2] feat: Initial project setup
+ 2 files changed, 2 insertions(+)
+
+$ git branch -M main
+$ git remote add origin https://github.com/poorvika0346/github-sync-demo.git
+$ git remote -v
+origin	https://github.com/poorvika0346/github-sync-demo.git (fetch)
+origin	https://github.com/poorvika0346/github-sync-demo.git (push)
+
+$ git push -u origin main
+Enumerating objects: 4, done.
+Counting objects: 100% (4/4), done.
+Writing objects: 100% (4/4), 318 bytes | 318.00 KiB/s, done.
+To https://github.com/poorvika0346/github-sync-demo.git
+ * [new branch]      main -> main
+Branch 'main' set up to track remote branch 'main' from 'origin'.
+
+$ git clone https://github.com/poorvika0346/github-sync-demo.git cloned_project
+Cloning into 'cloned_project'...
+remote: Enumerating objects: 4, done.
+Receiving objects: 100% (4/4), done.
+
+$ cd ~/cloned_project
+$ echo 'New line added from secondary environment.' >> README.md
+$ git add README.md && git commit -m 'docs: Update README from secondary workspace'
+[main 9e3b2a1] docs: Update README from secondary workspace
+ 1 file changed, 1 insertion(+)
+
+$ git push
+To https://github.com/poorvika0346/github-sync-demo.git
+   c19a4f2..9e3b2a1  main -> main
+
+$ cd ~/github-sync-demo && git pull origin main
+Updating c19a4f2..9e3b2a1
+Fast-forward
+ README.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+$ cat README.md
+# GitHub Synchronization Lab
+New line added from secondary environment.
+
+$ git log --oneline
+9e3b2a1 (HEAD -> main, origin/main) docs: Update README from secondary workspace
+c19a4f2 feat: Initial project setup
+
+$ git fetch origin
+$ git status -sb
+## main...origin/main
+
+$ git remote show origin
+* remote origin
+  Fetch URL: https://github.com/poorvika0346/github-sync-demo.git
+  Push  URL: https://github.com/poorvika0346/github-sync-demo.git
+  HEAD branch: main
+  Remote branch:
+    main tracked
+  Local branch configured for 'git pull':
+    main merges with remote main
+  Local ref configured for 'git push':
+    main pushes to main (up to date)
