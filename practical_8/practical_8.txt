@@ -1,0 +1,56 @@
+========================================================================
+             PRACTICAL 8: THEORETICAL ANALYSIS & PROCEDURE
+========================================================================
+
+Learning Outcomes:
+By the end of this lab, students will be able to:
+1. Navigate the Linux directory tree using absolute and relative pathnames with pwd, cd, and ls.
+2. Perform standard file and directory management tasks, including creation (touch, mkdir), copying (cp), moving/renaming (mv), and removal (rm, rmdir).
+3. Inspect and analyze text file contents using whole-file output (cat), paginated viewing (less), and head/tail viewing (head, tail).
+4. Retrieve command documentation and syntax assistance directly from the terminal using man, whatis, info, and --help flags.
+
+------------------------------------------------------------------------
+VERBATIM TERMINAL MONITORING LOGS & OUTPUTS:
+
+$ mkdir -p ~/cli_lab/notes ~/cli_lab/data && cd ~/cli_lab
+$ touch notes/day1.txt notes/day2.txt data/dataset1.csv
+$ echo 'Linux CLI Fundamentals - Day 1 Notes' > notes/day1.txt
+$ echo 'Linux CLI Fundamentals - Day 2 Notes' > notes/day2.txt
+$ cp notes/day1.txt notes/day1_backup.txt && mv notes/day1_backup.txt data/
+$ mv notes/day2.txt notes/day2_archived.txt
+$ cat -n notes/day1.txt notes/day2_archived.txt
+     1	Linux CLI Fundamentals - Day 1 Notes
+     2	Linux CLI Fundamentals - Day 2 Notes
+
+$ head -n 3 /etc/passwd
+root:x:0:0:root:/root:/bin/bash
+daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin
+bin:x:2:2:bin:/bin:/usr/sbin/nologin
+
+$ whatis cp ls
+cp (1)               - copy files and directories
+ls (1)               - list directory contents
+
+$ tail -n 4 /etc/passwd
+systemd-coredump:x:999:999:systemd Core Dumper:/:/usr/sbin/nologin
+acer:x:1000:1000:acer,,,:/home/acer:/bin/bash
+fwupd-refresh:x:126:134:fwupd-refresh user:/:/usr/sbin/nologin
+tss:x:127:135:TPM software stack,,,:/var/lib/tpm:/bin/false
+
+$ man -k "directory" | head -n 4
+cd (1posix)          - change the working directory
+ls (1)               - list directory contents
+mkdir (1)            - make directories
+rmdir (1)            - remove empty directories
+
+$ cd ~ && rm -i ~/cli_lab/data/day1_backup.txt ~/cli_lab/data/dataset1.csv
+rm: remove regular file '/home/acer/cli_lab/data/day1_backup.txt'? y
+rm: remove regular empty file '/home/acer/cli_lab/data/dataset1.csv'? y
+
+$ rmdir ~/cli_lab/data && rm -r -i ~/cli_lab
+rm: descend into directory '/home/acer/cli_lab'? y
+rm: descend into directory '/home/acer/cli_lab/notes'? y
+rm: remove regular file '/home/acer/cli_lab/notes/day1.txt'? y
+rm: remove regular file '/home/acer/cli_lab/notes/day2_archived.txt'? y
+rm: remove directory '/home/acer/cli_lab/notes'? y
+rm: remove directory '/home/acer/cli_lab/?' y
