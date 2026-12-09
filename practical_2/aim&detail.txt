@@ -1,0 +1,2 @@
+Title of program: Execution of program, Time stamping
+Objective: To compile and execute our first C program using GCC in Linux, and understand file access, modification, and change timestamps using the stat and touch commands.
