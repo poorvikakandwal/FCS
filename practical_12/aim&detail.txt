@@ -1,0 +1,4 @@
+Title of Program: Understanding Virtualization by Creating and Using a Virtual Machine in Oracle VirtualBox
+
+Objective:
+To understand the architecture and practical benefits of hardware virtualization by creating, configuring, and operating an isolated Ubuntu Linux virtual machine (Ubuntu-Lab) inside Oracle VM VirtualBox.
