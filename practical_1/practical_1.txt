@@ -1,0 +1,13 @@
+GCC Version Output:
+gcc (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+
+Listing Output (ls -l):
+total 56
+-rw-rw-r-- 1 vboxuser vboxuser    73 Feb  9 09:38 add.c
+-rw-rw-r-- 1 vboxuser vboxuser  1232 Feb  9 10:23 add.o
+-rwxr-xr-x 1 vboxuser vboxuser 16176 Feb  9 10:23 test.exe
+
+User & Working Directory:
+vboxuser
+/home/vboxuser
