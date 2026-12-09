@@ -1,0 +1,29 @@
+1. Execution of program
+Let’s run our first C program by gcc.
+Create a basic C program. Create a file 'File1.c" using “touch File1.c” and put below code in it:
+#include <stdio.h>
+void main()
+{
+printf("Hello Everyone, This is Operating System Practical");
+}
+Now, compile the “File1.c” as follows:
+1. gcc File1.c
+Use this command to compile the file.
+So, here in the below mentioned example, as we viewed our files present using “ls”, it’s showing a file named as “a.out”. This is the default output file created.
+So, now to execute the file, run the C program use the following command.
+2. ./a.out
+2. Time stamping
+Timestamps are records for the times in which actions are performed on files. A timestamp is useful because it keeps records of when a file was accessed, modified, or added. Linux’s files have 3 timestamps recorded by the computer:
+1. Access timestamp: which indicates the last time a file was accessed.
+2. Modified timestamp: which is the last time a file’s contents were modified.
+3. Change timestamp: which refers to the last time some metadata related to the file was changed.
+When a user wants a timestamp to be displayed, Linux translates it to a human-readable format. Users can view timestamps using “stat” command. It can be used to see all timestamps of a file simultaneously.
+1. Access timestamp refers to the last time a file was read by a user. That is, a user displayed the contents of a file using any suitable program, but did not necessarily modify anything.
+2. Modified timestamp indicates the last time the contents of a file were modified. For example, if new contents were added, deleted, or replaced in a file, the modified timestamp is changed.
+3. Unlike Modified timestamp, which is only related to the contents inside a file, Changed timestamp indicates the last time some metadata of a file was changed. For example, if permission settings of a file were modified, Changed timestamp will indicate it.
+We can manually also change the access time or modify time. For example,
+touch -a -t 200010192015.16 File2.txt
+Here, “200010192015.16” is the manually specified date and time to be set for the access timestamp which is specified by using “-a”, and “-t” is used so that we can change it and “File2.txt” is the file name for which the data has to be changed.
+touch -m -t 202210181920.10 File2.txt
+Here, “202210181920.10” is the manually specified date and time to be set for the modify timestamp which is specified by using “-m”, and “-t” is used so that we can change it and “File2.txt” is the file name for which the data has to be changed.
+So, in the below given example, we can see that initially after using “stat” command we can see the complete timestamps of the file. Now after we used the “touch -a -t 200010192015.16 File2.txt” command, in the output the access timestamp has changed from “2024-02-11 21:55:07” to “2000-10-19 20:15:16”. Also, after using the command “touch -m -t 202210181920.10 File2.txt”, in the output the modify timestamp has changed from “2024-02-11 21:54:51” to “2022-10-18 19:20:10”.
