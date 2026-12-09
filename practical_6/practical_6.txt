@@ -1,0 +1,70 @@
+Linux implements a Virtual Memory Architecture based on dynamic paging, isolating each process inside its own virtual address space.
+ Pages and Page Tables: Virtual memory is divided into fixed-size blocks called pages, typically 4 KB. The Memory Management Unit (MMU) translates virtual addresses into physical RAM frames using page tables.
+ Lazy Allocation (Demand Paging): Calling memory allocation routines does not immediately allocate physical RAM. Physical pages are generally allocated when an application accesses the corresponding memory, triggering a page fault.
+ Page Cache and Buffers: Linux uses otherwise available physical memory to cache disk blocks and metadata, improving file I/O performance. This memory can be reclaimed when applications need RAM.
+FREE COMMAND
+The free command displays the total amount of free and used physical memory and swap space in the system, along with the buffers and caches used by the kernel.
+Syntax:
+free [OPTIONS]
+Common options:
+ -h: Displays amounts in human-readable units.
+ -m: Displays memory in megabytes.
+ -s <sec>: Continuously refreshes output at the specified interval.
+ -t: Displays a combined total for RAM and swap.
+Understanding free -h Output Fields
+ total: Total installed RAM available to the operating system.
+ used: Memory currently consumed by processes and the system.
+ free: Unallocated memory entirely unused by the kernel.
+ shared: Memory used mainly by tmpfs and shared memory.
+ buff/cache: Memory used by kernel buffers and page cache.
+ available: Estimated RAM available for starting new applications without swapping.
+VMSTAT COMMAND
+The vmstat command reports virtual memory statistics, process activity, block I/O, swapping and CPU activity.
+Syntax:
+vmstat [INTERVAL] [COUNT]
+Example:
+vmstat 1 5
+This displays five updates at one-second intervals.
+Field Breakdown
+ Procs
+o r: Runnable processes waiting for CPU time.
+o b: Processes in uninterruptible sleep
+ Memory
+o swpd: Virtual memory used (KB).
+o free: Idle memory (KB).
+o buff: Memory used as buffers (KB).
+o cache: Memory used as cache (KB).
+ Swap
+o si: Memory swapped in from disk per second.
+o so: Memory swapped out to disk per second.
+ I/O
+o bi: Blocks received from a block device.
+o bo: Blocks sent to a block device.
+ System
+o in: Interrupts per second.
+o cs: Context switches per second.
+ CPU
+o us: User time.
+o sy: System or kernel time.
+o id: Idle time.
+o wa: I/O wait time.
+MEMORY ALLOCATION: malloc VS SYSTEM CALLS (brk, sbrk, mmap)
+User applications rarely request memory directly from the Linux kernel. Instead, they use C library allocators such as glibc malloc().
+ brk()/sbrk(): Adjusts the program break, which represents the end of the process heap. These are commonly used by malloc() for smaller memory allocations.
+ mmap(): Maps a new block of memory directly into the process address space, commonly used for large allocations. Memory obtained through a separate mapping can be returned to the operating system using munmap().
+ malloc(): A user-space library function that manages allocated memory and obtains memory from the heap or through memory mappings.
+1. BASELINE MEMORY INSPECTION
+Baseline Telemetry: System-wide memory metrics were collected to establish baseline memory usage before running custom programs.
+Commands:
+free -h
+vmstat 1 3
+2. TRACING HEAP EXPANSION WITH sbrk()
+System Call Tracing: A C program was written and executed to directly invoke sbrk() and track how the program break pointer moves as memory is allocated.
+3. OBSERVING malloc THRESHOLDS (HEAP VS mmap)
+Allocation Thresholds: The malloc() function was analysed to observe how it uses brk for small allocations and mmap for large allocations using the strace utility.
+4. PHYSICAL (RSS) VERSUS VIRTUAL (VIRT) MEMORY
+The physical memory usage (RSS) and virtual memory allocation (VIRT) were analysed using /proc/[pid]/maps and pmap.
+The program is suspended with Ctrl+Z at the prompts so that pmap and the process memory information can be inspected. It is then resumed using fg.
+After malloc() allocates 100 MB, the virtual memory size increases while the resident memory remains comparatively small because the pages have not yet been accessed. After memset() writes to the allocated memory, physical pages are brought into RAM and the RSS increases.
+RESULT
+System-wide memory usage was analysed using free and vmstat. Heap expansion was demonstrated using sbrk(). The use of heap memory for small allocations and mmap for large allocations by malloc() was observed using strace. The difference between virtual (VIRT) and resident (RSS) memory was demonstrated using pmap and /proc/[pid]/status.
