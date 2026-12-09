@@ -1,0 +1,40 @@
+========================================================================
+             PRACTICAL 12: THEORETICAL ANALYSIS & PROCEDURE
+========================================================================
+
+Learning Outcomes:
+- Explain hardware virtualization, hypervisor types, and the benefits of isolated virtual machines.
+- Create an Ubuntu-Lab VM in Oracle VirtualBox with allocated RAM and a dynamically allocated VDI disk, and install Ubuntu from the ISO.
+- Use the guest terminal to create directories and files, inspect the kernel and memory, and verify virtualization using hostnamectl and df -h.
+
+------------------------------------------------------------------------
+Theory: Virtualization & Hypervisors
+Virtualization is a computing technology that abstracts physical hardware resources (CPU, RAM, storage, NICs) to allow a single physical machine (Host) to run multiple independent virtual computers (Guest VMs). The virtualization layer is called a Hypervisor (Virtual Machine Monitor).
+
+- Type-1 (Bare-Metal) Hypervisor: Runs directly on physical hardware without a host OS (e.g., VMware ESXi, KVM, Microsoft Hyper-V). Used in enterprise data centers and clouds.
+- Type-2 (Hosted) Hypervisor: Runs as an application on an existing host OS like Windows or macOS (e.g., Oracle VirtualBox, VMware Workstation). Ideal for labs and software testing.
+
+Virtualization Architecture:
+Physical Computer (Host Hardware) -> Oracle VirtualBox (Type-2 Hypervisor) -> Virtual Machine (Ubuntu-Lab) -> Guest Operating System (Ubuntu 22.04 LTS Linux)
+
+------------------------------------------------------------------------
+VERBATIM TERMINAL MONITORING LOGS & OUTPUTS:
+
+poorvikakandwal@poorvikakandwal:~$ pwd
+/home/poorvikakandwal
+
+poorvikakandwal@poorvikakandwal:~$ mkdir cloudlab && cd cloudlab
+poorvikakandwal@poorvikakandwal:~/cloudlab$ echo "Cloud Computing Lab" > test.txt && cat test.txt
+Cloud Computing Lab
+
+poorvikakandwal@poorvikakandwal:~/cloudlab$ whoami
+poorvikakandwal
+
+poorvikakandwal@poorvikakandwal:~/cloudlab$ free -h
+              total        used        free      shared  buff/cache   available
+Mem:           7.8Gi        2.4Gi       1.1Gi       1.0Mi       3.2Gi       4.9Gi
+Swap:             0B          0B          0B
+
+poorvikakandwal@poorvikakandwal:~/cloudlab$ df -h /
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       9.6G  4.3G  5.3G  45% /
