@@ -1,0 +1,140 @@
+i. User Identity and Session Management
+1. whoami
+The whoami command displays the username of the account currently being used to execute commands.
+Syntax:
+whoami
+2. id
+The id command provides information about a user's UID, primary group and additional group memberships.
+Syntax:
+id [OPTIONS] [USERNAME]
+Options:
+ -u: Displays only the numerical User ID (UID).
+ -g: Shows the numerical ID of the user's primary group.
+ -G: Displays the IDs of all groups associated with the user.
+ -n: Prints the names corresponding to the IDs instead of displaying numbers. It is used along with -u, -g or -G.
+Example:
+id -un
+This command displays the current user's username.
+3. who
+The who command provides details about users who are currently logged into the Linux system.
+Syntax:
+who [OPTIONS]
+Options:
+ -H (--heading): Displays column headings before showing user information.
+ -b: Shows the date and time when the system was last started.
+ -a (--all): Displays additional available details about active user sessions.
+4. tty
+The tty command identifies the terminal device connected to the current input session. Its output may look like /dev/pts/0.
+Syntax:
+tty [OPTIONS]
+Option:
+ -s (--silent): Does not display the terminal name and only returns the command's exit status.
+ii. Privilege Management Commands
+1. su (Switch User)
+The su command allows a user to switch to another account within the same terminal session. It can also be used to access the root account if the required authentication is available.
+Syntax:
+su [OPTIONS] [USER]
+Options:
+ - or -l (--login): Starts a login shell and loads the selected user's environment and working directory.
+ -c (--command): Executes a particular command using the selected user's account without opening a separate interactive session.
+Example:
+su - developer
+This switches to the developer account and starts its login environment.
+2. sudo (Superuser Do)
+The sudo command allows an authorized user to execute specific commands with administrator or another user's privileges.
+Syntax:
+sudo [OPTIONS] COMMAND
+Options:
+ -u USER: Executes a command under the account specified by the user.
+ -i (--login): Opens an interactive login shell with root privileges.
+ -l (--list): Displays the commands that the current user is permitted to execute.
+ -v (--validate): Refreshes the authentication timestamp without running another command.
+ -k (--reset-timestamp): Clears the saved authentication timestamp so that authentication is required again when needed.
+iii. System Information and Monitoring Commands
+1. uname (Unix Name)
+The uname command displays information about the operating system and its kernel.
+Syntax:
+uname [OPTIONS]
+Options:
+ -a (--all): Displays all available system information.
+ -s: Prints the operating system's kernel name.
+ -r: Shows the current kernel release version.
+ -m: Displays the hardware architecture of the machine.
+2. uptime
+The uptime command indicates how long the computer has been running since its last startup. It also provides information about logged-in users and system load averages.
+Syntax:
+uptime [OPTIONS]
+Options:
+ -p (--pretty): Displays the running time in an easily readable format.
+ -s (--since): Shows the date and time when the system was started.
+3. free
+The free command displays the amount of RAM and swap memory currently being used and the amount available.
+Syntax:
+free [OPTIONS]
+Options:
+ -h (--human): Presents memory values in readable units such as MB and GB.
+ -m: Displays memory information in megabytes.
+ -g: Displays memory information in gigabytes.
+ -s SECONDS: Repeats the memory report after the specified time interval.
+4. hostname
+The hostname command is used to display the name assigned to the computer on the network.
+Syntax:
+hostname [OPTIONS]
+Options:
+ -i: Displays the IP address associated with the system hostname.
+ -I: Shows the IP addresses configured on the network interfaces.
+ -f: Displays the fully qualified domain name (FQDN), if configured.
+5. date
+The date command displays the current system date and time. It also supports different output formats.
+Syntax:
+date [OPTIONS] [+FORMAT]
+Options:
+ -u (--utc): Displays the current time according to Coordinated Universal Time.
+ +"%Y-%m-%d %H:%M:%S": Displays the date and time in a customized format.
+ -s "STRING": Changes the system date and time. Administrator permissions are generally required.
+6. cal (Calendar)
+The cal command displays a calendar directly in the terminal.
+Syntax:
+cal [OPTIONS] [[MONTH] YEAR]
+Options:
+ -3: Displays the previous, current and upcoming months together.
+ -y: Prints the complete calendar for the current year.
+ -j: Displays the calendar using Julian day numbering.
+iv. Documentation and Command History
+1. man (Manual)
+The man command opens the manual documentation of Linux commands. It provides details about their usage, syntax and available options.
+Syntax:
+man [SECTION] COMMAND
+Options:
+ -k KEYWORD: Searches the manual database for commands related to a particular keyword.
+ -f COMMAND: Displays a brief description of the specified command.
+2. help
+The help command provides information about commands that are built into the Bash shell, such as cd, echo and alias.
+Syntax:
+help [OPTIONS] [BUILTIN_COMMAND]
+Options:
+ -d: Displays a short description of the selected command.
+ -m: Shows the help information in a manual-like format.
+3. history
+The history command displays the list of commands previously entered in the shell. It also provides options to manage the command history.
+Syntax:
+history [OPTIONS] [N]
+Options:
+ N: Displays only the specified number of recent commands.
+ -c: Clears the current shell's history list.
+ -d OFFSET: Removes a particular command entry from the history list.
+v. Terminal and System Control Commands
+1. clear
+The clear command removes the previously displayed content from the terminal screen, providing a clean working area.
+Syntax:
+clear [OPTIONS]
+Option:
+ -x: Clears the visible terminal screen without clearing the scrollback history.
+2. reboot
+The reboot command is used to restart the Linux operating system. It generally requires administrator privileges.
+Syntax:
+reboot [OPTIONS]
+Options:
+ -f (--force): Forces a restart without following the normal shutdown procedure.
+ -p (--poweroff): Turns off the computer instead of restarting it.
+Note: The reboot command should only be executed when a system restart is actually required, as it can close applications and interrupt ongoing work.
