@@ -1,0 +1,4 @@
+Title of Program: To learn and execute basic Linux command-line operations for file management, directory navigation, file viewing, and obtaining command help through the terminal.
+
+Objective:
+To introduce students to the Linux Command-Line Interface (CLI), establishing foundational skills for navigating the filesystem hierarchy, performing file and directory management, inspecting textual data, and utilizing built-in documentation to independently discover command parameters.
