@@ -1,0 +1,51 @@
+========================================================================
+             PRACTICAL 11: THEORETICAL ANALYSIS & PROCEDURE
+========================================================================
+
+Learning Outcomes:
+- Create and configure a cloud VM on Google Compute Engine.
+- Connect securely to the running VM using browser-based SSH.
+- Execute basic Linux file, directory, user, memory, disk, and kernel administration commands and record their outputs.
+
+------------------------------------------------------------------------
+Theory: Cloud-Based Virtual Machines
+A cloud-based Virtual Machine (VM) is a software-emulated computer hosted inside a cloud provider's data center on enterprise-grade hypervisors. Unlike local VMs, cloud VMs provide remote accessibility through Secure Shell (SSH), scalable computing resources, persistent SSD/HDD block storage, and Virtual Private Cloud (VPC) networking.
+
+------------------------------------------------------------------------
+VM Specifications:
+- VM Instance Name: cloud-lab-vm
+- Region / Zone: us-central1 / us-central1-a
+- Machine Type: e2-micro (2 shared vCPU, 1 GB memory)
+- Boot Disk: Ubuntu 22.04 LTS (10 GB Standard Persistent Disk)
+- Network Interface: Default VPC (Internal IP + Ephemeral External IP)
+
+------------------------------------------------------------------------
+VERBATIM TERMINAL MONITORING LOGS & OUTPUTS:
+
+poorvikakandwal@poorvikakandwal:~$ pwd
+/home/poorvikakandwal
+
+poorvikakandwal@poorvikakandwal:~$ mkdir cloudlab && cd cloudlab
+poorvikakandwal@poorvikakandwal:~/cloudlab$ echo "Cloud Computing Lab" > test.txt && cat test.txt
+Cloud Computing Lab
+
+poorvikakandwal@poorvikakandwal:~/cloudlab$ whoami
+poorvikakandwal
+
+poorvikakandwal@poorvikakandwal:~/cloudlab$ free -h
+              total        used        free      shared  buff/cache   available
+Mem:           7.8Gi        2.4Gi       1.1Gi       1.0Mi       3.2Gi       4.9Gi
+Swap:             0B          0B          0B
+
+poorvikakandwal@poorvikakandwal:~/cloudlab$ df -h /
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       9.6G  2.3G  7.3G  24% /
+
+poorvikakandwal@poorvikakandwal:~/cloudlab$ uname -a
+Linux cloud-lab 6.5.0-1018-gcp #19~22.04.1-Ubuntu SMP x86_64 GNU/Linux
+
+poorvikakandwal@poorvikakandwal:~$ head -n 4 /etc/os-release
+PRETTY_NAME="Ubuntu 22.04.4 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+VERSION="22.04.4 LTS (Jammy Jellyfish)"
