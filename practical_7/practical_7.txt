@@ -1,0 +1,107 @@
+========================================================================
+             PRACTICAL 7: THEORETICAL ANALYSIS & PROCEDURE
+========================================================================
+
+Learning Outcomes:
+By the end of this lab, students will be able to:
+1. Distinguish between local, staged, and committed file states within the Git workflow.
+2. Install and configure Git on Linux, macOS, or Windows environments.
+3. Initialize a new Git repository (git init) and verify repository tracking status (git status).
+4. Stage and commit project changes using git add and git commit with meaningful commit messages.
+5. Inspect repository history using git log with various formatting flags (--oneline, --stat, --graph).
+
+------------------------------------------------------------------------
+VERBATIM TERMINAL MONITORING LOGS & OUTPUTS:
+
+$ mkdir ~/git_demo
+$ cd ~/git_demo
+$ git init
+Initialized empty Git repository in /home/acer/git_demo/.git/
+
+$ echo "# Git Fundamentals Demo" > README.md
+$ echo "console.log('Hello Git');" > app.js
+$ git status
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	README.md
+	app.js
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+$ git add README.md
+$ git add .
+$ git status
+On branch main
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+	new file:   README.md
+	new file:   app.js
+
+$ git commit -m 'Initial commit: Add README.md and app.js'
+[main (root-commit) 609e41e] Initial commit: Add README.md and app.js
+ 2 files changed, 2 insertions(+)
+ create mode 100644 README.md
+ create mode 100644 app.js
+
+$ git status
+On branch main
+nothing to commit, working tree clean
+
+$ echo 'This lab covers basic Git operations.' >> README.md
+$ git diff
+diff --git a/README.md b/README.md
+index 919f176..8940b5c 100644
+--- a/README.md
++++ b/README.md
+@@ -1 +1,2 @@
+ # Git Fundamentals Demo
++This lab covers basic Git operations.
+
+$ git add README.md
+$ git commit -m 'docs: Update README with lab summary'
+[main 289d869] docs: Update README with lab summary
+ 1 file changed, 1 insertion(+)
+
+$ git log
+commit 289d869a1c09440164c84adc521f5decdec6f556 (HEAD -> main)
+Author: poorvika <poorvika0346.chitkara.edu.in@gmail.com>
+Date:   Sat Nov 21 10:45:13 2026 +0000
+
+    docs: Update README with lab summary
+
+commit 609e41ede5c2e415294254f799ad4c5f16c9c11e
+Author: poorvika <poorvika0346.chitkara.edu.in@gmail.com>
+Date:   Sat Nov 21 10:45:10 2026 +0000
+
+    Initial commit: Add README.md and app.js
+
+$ git log --oneline
+289d869 (HEAD -> main) docs: Update README with lab summary
+609e41e Initial commit: Add README.md and app.js
+
+$ git log --stat
+commit 289d869a1c09440164c84adc521f5decdec6f556 (HEAD -> main)
+Author: poorvika <poorvika0346.chitkara.edu.in@gmail.com>
+Date:   Sat Nov 21 10:45:13 2026 +0000
+
+    docs: Update README with lab summary
+
+ README.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+commit 609e41ede5c2e415294254f799ad4c5f16c9c11e
+Author: poorvika <poorvika0346.chitkara.edu.in@gmail.com>
+Date:   Sat Nov 21 10:45:10 2026 +0000
+
+    Initial commit: Add README.md and app.js
+
+ README.md | 1 +
+ app.js    | 1 +
+ 2 files changed, 2 insertions(+)
