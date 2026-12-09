@@ -1,0 +1,4 @@
+Title of Program: Creating and Managing a GitHub Repository & Synchronizing Local and Remote Repositories
+
+Objective:
+To understand remote version control using Git and GitHub, including repository creation, authentication, remote linking, pushing, cloning, fetching, and pulling changes.
