@@ -1,0 +1,98 @@
+Procedure
+1. Process Creation Using fork()
+System Call: fork()
+The fork() system call creates a new process by duplicating the calling process. The newly created process is known as the child, while the original process is called the parent. Both processes continue executing from the point where fork() was called.
+Create a source file named fork_demo.c:
+C Program – fork_demo.c
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/types.h>
+int main() {
+pid_t pid = fork();
+if (pid < 0) {
+perror("Fork failed");
+exit(EXIT_FAILURE);
+}
+else if (pid == 0) {
+// Child process
+printf("[CHILD] PID: %d | Parent PID (PPID): %d\n",
+getpid(), getppid());
+}
+else {
+// Parent process
+printf("[PARENT] PID: %d | Child PID: %d\n",
+getpid(), pid);
+}
+return 0;
+}
+Compile and execute the program:
+gcc -Wall fork_demo.c -o fork_demo
+./fork_demo
+2. Replacing a Process Using exec()
+System Call: exec()
+The exec() family of functions is used to replace the current process's program with a different executable. In this experiment, execlp() is called inside the child process to execute the Linux ls command with the -l option.
+Create a source file named exec_demo.c:
+C Program – exec_demo.c
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/types.h>
+int main() {
+pid_t pid = fork();
+if (pid < 0) {
+perror("Fork failed");
+exit(EXIT_FAILURE);
+}
+else if (pid == 0) {
+printf("[CHILD] Replacing process with 'ls -l'...\n");
+execlp("ls", "ls", "-l", NULL);
+// Executed only if execlp() fails
+perror("execlp failed");
+exit(EXIT_FAILURE);
+}
+else {
+printf("[PARENT] Child process created. Parent continues execution...\n");
+}
+return 0;
+}
+Compile and execute the program:
+gcc -Wall exec_demo.c -o exec_demo
+./exec_demo
+3. Parent and Child Synchronization Using wait()
+System Call: wait()
+The wait() system call makes the parent process pause its execution until one of its child processes terminates. It also collects the child's termination information so that the parent can examine its exit status.
+Create a source file named wait_demo.c:
+C Program – wait_demo.c
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/types.h>
+#include <sys/wait.h>
+int main() {
+int status;
+pid_t pid = fork();
+if (pid < 0) {
+perror("Fork failed");
+exit(EXIT_FAILURE);
+}
+else if (pid == 0) {
+printf("[CHILD] Performing work. Sleeping for 2 seconds.\n");
+sleep(2);
+printf("[CHILD] Process completed with exit status 42.\n");
+exit(42);
+}
+else {
+printf("[PARENT] Waiting for child process (PID: %d)...\n", pid);
+pid_t terminated_child = wait(&status);
+if (terminated_child == -1) {
+perror("wait failed");
+exit(EXIT_FAILURE);
+}
+if (WIFEXITED(status)) {
+printf("[PARENT] Child PID %d terminated successfully with exit code: %d\n",
+terminated_child, WEXITSTATUS(status));
+}
+}
+return 0;
+}
