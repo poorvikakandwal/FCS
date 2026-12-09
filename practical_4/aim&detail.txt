@@ -1,0 +1,2 @@
+Title of the Program: To perform basic Linux and user status operations using commands such as su, sudo, man, help, history, who, whoami, id, uname, uptime, free, tty, cal, date, hostname, reboot and clear, along with their available options.
+Objective: To manage system states, verify user permissions, inspect system loads, and check system kernel and architecture information.
