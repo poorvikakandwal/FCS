@@ -1,0 +1,2 @@
+Title of program: Directory-Oriented Commands (cd, pwd, mkdir, rmdir)*
+Objective: To understand and execute directory-oriented operations in Linux, exploring the logical (-L) and physical (-P) flags, recursive directory building (-p), and verbose recursive cleanup.
