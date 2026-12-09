@@ -1,0 +1,46 @@
+i. pwd (Print Working Directory)
+The pwd command is used to display the absolute path of the directory where the user is currently working.
+Syntax:
+pwd [OPTION]
+Options:
+ -L (Logical): Displays the directory path using the $PWD environment variable. It retains symbolic link paths and is the default setting.
+ -P (Physical): Shows the actual location of the directory by resolving all symbolic links in the path.
+Example:
+Suppose link_dir is a symbolic link that leads to /var/www/html.
+cd link_dir
+pwd -L
+# Output: /home/user/link_dir
+pwd -P
+# Output: /var/www/html
+ii. cd (Change Directory)
+The cd command is used to move from the present working directory to another directory in the Linux filesystem.
+Syntax:
+cd [OPTION] [DIRECTORY]
+Common Commands and Options:
+ cd or cd ~: Takes the user to their home directory.
+ cd ..: Moves one directory backwards to the parent folder.
+ cd -: Switches back to the previously visited directory using $OLDPWD.
+ cd /: Takes the user to the root directory.
+ cd -P: Changes the directory using its physical path instead of following symbolic link paths
+iii. mkdir (Make Directories)
+The mkdir command is used to generate new directories at the specified locations. It can create multiple folders, including nested directory structures.
+Syntax:
+mkdir [OPTIONS] DIRECTORY...
+Available Options:
+ -p (--parents): Creates the required parent directories if they do not exist. It also prevents an error if the directories are already present.
+ -m (--mode): Allows the user to specify directory permissions while creating the directory.
+ -v (--verbose): Shows a confirmation message whenever a directory is created.
+Example:
+# Creates nested folders with 755 permissions
+mkdir -pm 755 app/build/logs/2026
+iv. rmdir (Remove Empty Directories)
+The rmdir command is used to delete directories that are empty. It does not remove folders containing files or other directories.
+Syntax:
+rmdir [OPTIONS] DIRECTORY...
+Available Options:
+ -p (--parents): Deletes the specified directory and continues removing its parent directories if they are empty.
+ -v (--verbose): Displays a message for each directory on which the command operates.
+ --ignore-fail-on-non-empty: Prevents an error message from appearing when a directory cannot be removed because it is not empty.
+Example:
+# Removes nested directories if each one is empty
+rmdir -pv grandparent/parent/nested
