@@ -1,0 +1,4 @@
+Title of Program: Creating and Configuring a Cloud-Based Virtual Machine & Performing Basic Linux Operations
+
+Objective:
+To create and configure an Ubuntu Linux cloud virtual machine (cloud-lab-vm) on Google Cloud Compute Engine and execute fundamental Linux file, directory, user, memory, disk, and kernel administration commands via SSH.
