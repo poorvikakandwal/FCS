@@ -1,0 +1,4 @@
+Title: Implement Linux Memory Management Commands: Overview, free, vmstat, Memory Allocation System Calls (malloc, sbrk). Analyse how memory is allocated and utilized by running processes.
+
+Objective:
+To provide students with an in-depth understanding of Linux virtual memory management architecture, system-wide memory monitoring commands (free, vmstat), user-space memory management (malloc), and low-level memory allocation system calls (brk, sbrk, mmap). To analyse how memory is allocated and utilized by running processes.
