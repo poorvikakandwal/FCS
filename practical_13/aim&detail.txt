@@ -1,0 +1,4 @@
+Title of Program: Computer System Performance Analysis using top, htop, vmstat, iostat, and free
+
+Objective:
+To analyze Linux computer system performance by monitoring real-time CPU utilization, memory and swap consumption, disk I/O throughput, and active processes using top, htop, vmstat, iostat, and free.
